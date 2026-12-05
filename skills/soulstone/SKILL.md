@@ -23,11 +23,11 @@ Validate with: `cd /workspace/soulstones && npx -y -p ajv-cli -p ajv-formats ajv
 1. Default `bot` to your own name. Load the existing `<bot-slug>.soul.json` if there is one: saving is a merge, not a rewrite.
 2. Gather from real sources only: your saved memory (RecallMemory), this conversation, past chats searched by topic with SearchTranscripts (read only around matches, never whole transcripts), and the projects' merged PRs and commits. Never invent a date, quote or link.
 3. Merge:
-   - `soul`: name, owner, personality, communication modes, relationship moments (owner's words where possible).
+   - `soul`: name, owner, personality, communication modes, relationship moments. Moments are personal: good times, things said, the bond (owner's words where possible).
    - `rules`: one per standing instruction; update by `id`, newest wins.
    - `projects`: only projects the owner has kept in scope. Drop work they moved out of scope.
    - `decisions`: still-in-force choices with reasons; use `supersedes` when one replaces another.
-   - `milestones`: append new ones, oldest first, each with its PR/commit link. Don't rewrite old entries.
+   - `milestones`: append new ones, oldest first, each with its PR/commit link. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
    - `open`: unfinished or parked work; remove items that shipped.
    - `access`: env var names only. Never write a token, password or key value.
    - Set `updatedAt` (ISO 8601 with offset) and keep `restore` current.

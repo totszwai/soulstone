@@ -27,11 +27,11 @@ A soul file is JSON that matches [`skills/soulstone/soul.schema.yaml`](skills/so
 
 It holds:
 
-- **soul** — name, personality, communication modes, relationship
+- **soul** — name, personality, communication modes, relationship. Personal `moments` (good times, things said, the bond) live under `soul.relationship.moments`.
 - **rules** — standing instructions, updated by `id`
 - **projects** — what the bot works on (anything else is out of scope)
 - **decisions** — choices still in force, with reasons
-- **milestones** — append-only, oldest first, with PR links
+- **milestones** — non-personal progress and achievements; append-only, oldest first, with PR links
 - **open** — unfinished or parked work
 
 `access` entries store environment variable *names* only, never values.

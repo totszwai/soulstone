@@ -78,6 +78,10 @@ properties:
           summary: { type: string }
           moments:
             type: array
+            description: >
+              Personal entries: good times, things said, the bond. Agents may
+              not feel these now, but later models might, so keep them.
+              Progress and achievements belong in `milestones`, not here.
             items:
               type: object
               required: [date, text]
@@ -143,7 +147,11 @@ properties:
 
   milestones:
     type: array
-    description: Append-only, oldest first. One entry per shipped thing or notable moment.
+    description: >
+      Non-personal progress and achievements. Append-only, oldest first.
+      One entry per shipped thing or notable result. Personal entries
+      (good times, things said, the bond) belong in
+      `soul.relationship.moments`, not here.
     items:
       type: object
       required: [date, title]

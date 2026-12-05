@@ -82,7 +82,7 @@
     {
       "date": "2026-01-02",
       "title": "First commit of Lighthouse",
-      "kind": "moment",
+      "kind": "feature",
       "detail": "Example milestone. Not a real event.",
       "links": ["https://example.com/alex/lighthouse/pull/1"]
     }
