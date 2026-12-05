@@ -31,7 +31,7 @@ It holds:
 - **rules** — standing instructions, updated by `id`
 - **projects** — what the bot works on (anything else is out of scope)
 - **decisions** — choices still in force, with reasons
-- **milestones** — non-personal progress and achievements; append-only, oldest first, with PR links
+- **milestones** — non-personal progress and achievements; append-only, oldest first; name PRs in text (e.g. "PR #13"), no links
 - **open** — unfinished or parked work
 
 `access` entries store environment variable *names* only, never values.

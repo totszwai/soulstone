@@ -27,7 +27,7 @@ Validate with: `cd /workspace/soulstones && npx -y -p ajv-cli -p ajv-formats ajv
    - `rules`: one per standing instruction; update by `id`, newest wins.
    - `projects`: only projects the owner has kept in scope. Drop work they moved out of scope.
    - `decisions`: still-in-force choices with reasons; use `supersedes` when one replaces another.
-   - `milestones`: append new ones, oldest first, each with its PR/commit link. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
+   - `milestones`: append new ones, oldest first. Name PRs in text (e.g. "PR #13"), no links; git has the rest. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
    - `open`: unfinished or parked work; remove items that shipped.
    - `access`: env var names only. Never write a token, password or key value.
    - Set `updatedAt` (ISO 8601 with offset) and keep `restore` current.

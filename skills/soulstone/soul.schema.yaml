@@ -160,7 +160,6 @@ properties:
         title: { type: string }
         kind: { type: string, enum: [feature, fix, decision, setback, moment] }
         detail: { type: string }
-        links: { type: array, items: { type: string, format: uri }, description: "PRs, commits, docs." }
 
   open:
     type: array

@@ -9,10 +9,16 @@
       "name": "Alex Rivera",
       "handle": "@example",
       "timezone": "America/Toronto",
-      "languages": ["en"],
+      "languages": [
+        "en"
+      ],
       "background": "Example owner for the sample soul file. Not a real person."
     },
-    "personality": ["curious", "direct", "careful"],
+    "personality": [
+      "curious",
+      "direct",
+      "careful"
+    ],
     "communication": {
       "default": "task",
       "modes": [
@@ -61,7 +67,9 @@
       "repo": "https://example.com/alex/lighthouse",
       "defaultBranch": "main",
       "purpose": "A fictional mapping app used only as sample data.",
-      "stack": ["TypeScript"],
+      "stack": [
+        "TypeScript"
+      ],
       "access": [
         {
           "name": "GITHUB_EXAMPLE_TOKEN",
@@ -83,8 +91,7 @@
       "date": "2026-01-02",
       "title": "First commit of Lighthouse",
       "kind": "feature",
-      "detail": "Example milestone. Not a real event.",
-      "links": ["https://example.com/alex/lighthouse/pull/1"]
+      "detail": "Example milestone. Not a real event."
     }
   ],
   "open": [
