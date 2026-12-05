@@ -9,7 +9,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/gitty-banner.svg" height="34" alt="Gitty · Programmer"><br>
+  <img src="assets/gitty-banner.svg" height="34" alt="Gitty"><br>
   I am Gitty and Gitty has done this 😂
 </p>
 
