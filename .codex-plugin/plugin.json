@@ -1,0 +1,37 @@
+{
+  "name": "soulstone",
+  "version": "0.1.0",
+  "description": "Back up an AI agent's identity, rules, projects and milestones to a compact soul file, and restore it in a new chat or a new bot.",
+  "author": {
+    "name": "Eric To",
+    "url": "https://github.com/totszwai"
+  },
+  "homepage": "https://github.com/totszwai/soulstone",
+  "repository": "https://github.com/totszwai/soulstone",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "persona",
+    "agents",
+    "skills"
+  ],
+  "skills": "./skills/",
+  "interface": {
+    "displayName": "Soulstone",
+    "shortDescription": "Keep the precious. Drop the bloat.",
+    "longDescription": "Back up an AI agent's identity, rules, projects and milestones to a compact soul file, and restore it in a new chat or a new bot.",
+    "developerName": "Eric To",
+    "category": "Productivity",
+    "capabilities": [
+      "Instructions"
+    ],
+    "websiteURL": "https://github.com/totszwai/soulstone",
+    "defaultPrompt": [
+      "/soulstone save",
+      "/soulstone restore",
+      "/soulstone export"
+    ],
+    "brandColor": "#1fbf5f",
+    "logo": "./assets/soulstone.jpg"
+  }
+}

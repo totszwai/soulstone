@@ -1,0 +1,16 @@
+{
+  "name": "soulstone",
+  "description": "Keep the precious. Drop the bloat.",
+  "owner": {
+    "name": "Eric To",
+    "url": "https://github.com/totszwai"
+  },
+  "plugins": [
+    {
+      "name": "soulstone",
+      "description": "Back up an AI agent's identity, rules, projects and milestones to a compact soul file, and restore it in a new chat or a new bot.",
+      "source": "./skills",
+      "category": "productivity"
+    }
+  ]
+}

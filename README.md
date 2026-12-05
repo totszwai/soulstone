@@ -75,9 +75,9 @@ The skill lives on the `poc` branch for now:
 git clone -b poc https://github.com/totszwai/soulstone.git
 ```
 
-Copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder (keep `SKILL.md` and `soul.schema.yaml` together), then run `/soulstone save`.
+Plugin manifests are included for Grok (`.grok-plugin/`), Cursor (`.cursor-plugin/`), Codex (`.codex-plugin/`) and Claude Code (`.claude-plugin/`); all point at [`skills/`](skills/). Or copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder by hand (keep `SKILL.md` and `soul.schema.yaml` together), then run `/soulstone save`.
 
-The skill was written for Grok Bot and names its tools: `RecallMemory`, `SearchTranscripts`, and `UpdateMemory`. On another agent, map those to that agent's own memory and history tools.
+Soul files go in `/workspace/soulstones/` on Grok Bot and `~/.soulstone/` everywhere else. Agents with persistent memory also get the key rules written there; agents without it just use the soul file.
 
 ## License
 
