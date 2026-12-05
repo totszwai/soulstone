@@ -69,10 +69,8 @@ npx -y -p ajv-cli -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats \
 
 ## Install
 
-The skill lives on the `poc` branch for now:
-
 ```bash
-git clone -b poc https://github.com/totszwai/soulstone.git
+git clone https://github.com/totszwai/soulstone.git
 ```
 
 Plugin manifests are included for Grok (`.grok-plugin/`), Cursor (`.cursor-plugin/`), Codex (`.codex-plugin/`) and Claude Code (`.claude-plugin/`); all point at [`skills/`](skills/). Or copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder by hand (keep `SKILL.md` and `soul.schema.yaml` together), then run `/soulstone save`.
