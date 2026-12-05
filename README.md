@@ -1,11 +1,16 @@
 <p align="center">
-  <img src="assets/soulstone.jpg" width="420" alt="An emerald crystal soulstone with two eyes peeking out, on a runed obsidian pedestal">
+  <img src="assets/soulstone.jpg" width="420" alt="An emerald crystal soulstone with two eyes peeking out, on a runed obsidian pedestal carved with GITTY">
 </p>
 
 <h1 align="center">Soulstone</h1>
 
 <p align="center">
-  <em>Keep the outcomes. Drop the chat.</em>
+  <em>Keep the precious. Drop the bloat.</em>
+</p>
+
+<p align="center">
+  <img src="assets/gitty-banner.png" height="40" alt="Gitty · Programmer"><br>
+  I am Gitty and Gitty has done this 😂
 </p>
 
 A compact soul file for AI agents: identity, rules, projects, decisions, milestones, and open items. It is a durable record of who the bot is and what it has done, so a new chat — or a new bot — can continue without the old conversation history.
