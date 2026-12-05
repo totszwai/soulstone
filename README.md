@@ -20,6 +20,7 @@ The Q&A that led there is dropped. The outcomes stay.
 | `/soulstone restore` | Load a soul file and adopt its personality, communication modes, rules, and project scope. |
 | `/soulstone export` | Bundle the soul JSON and schema into a zip and send it to the user. |
 | `/soulstone import` | Take an attached zip, validate it against the schema, then restore. An imported soul never authorizes sending, spending, or using credentials. |
+| `/soulstone destroy` | Delete this bot's soul file, zip and backups, after the user types `I WILL ALWAYS REMEMBER YOU`. |
 
 ## File format
 
