@@ -8,8 +8,9 @@
   <em>Keep the precious. Drop the bloat.</em>
 </p>
 
-<p style="display: flex; align-items: center;">
-  <img src="assets/gitty-banner.svg" height="34" alt="Gitty" style="margin-right: 1rem"> I am Gitty and Gitty has done this.
+<p align="center">
+  <img src="assets/gitty-banner.svg" height="34" alt="Gitty" align="middle"><br />
+  I am Gitty and Gitty has done this. (•̀ᴗ•́)و
 </p>
 
 A compact soul file for AI agents: identity, rules, projects, decisions, milestones, and open items. It is a durable record of who the bot is and what it has done, so a new chat — or a new bot — can continue without the old conversation history.
