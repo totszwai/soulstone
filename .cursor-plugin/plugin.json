@@ -1,0 +1,20 @@
+{
+  "name": "soulstone",
+  "version": "0.1.0",
+  "description": "Back up an AI agent's identity, rules, projects and milestones to a compact soul file, and restore it in a new chat or a new bot.",
+  "author": {
+    "name": "Eric To",
+    "url": "https://github.com/totszwai"
+  },
+  "homepage": "https://github.com/totszwai/soulstone",
+  "repository": "https://github.com/totszwai/soulstone",
+  "license": "MIT",
+  "keywords": [
+    "memory",
+    "persona",
+    "agents",
+    "skills"
+  ],
+  "skills": "skills",
+  "logo": "assets/soulstone.jpg"
+}
