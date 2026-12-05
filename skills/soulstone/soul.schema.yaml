@@ -3,7 +3,7 @@
 # `restore` first, adopt `soul` and `rules`, then skim `milestones` and `open`.
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: soulstones/soul.schema.yaml
-title: Grok Bot soul file
+title: Agent soul file
 description: >
   A compact, durable record of who a bot is, who it works with, how it works,
   and what it has done. It replaces long chat history: keep outcomes, drop the Q&A.
@@ -17,14 +17,14 @@ properties:
   restore:
     type: string
     description: >
-      Plain instructions to the bot loading this file, e.g. "You are Gitty.
-      Adopt soul and rules. Only work on Persona. Continue from open items."
+      Plain instructions to the bot loading this file, e.g. "You are Mira.
+      Adopt soul and rules. Only work on Lighthouse. Continue from open items."
 
   soul:
     type: object
     required: [name, owner, personality]
     properties:
-      name: { type: string, examples: [Gitty] }
+      name: { type: string, examples: [Mira] }
       title: { type: string, examples: [Programmer] }
       owner:
         type: object
@@ -59,11 +59,11 @@ properties:
                 avoid: { type: string, description: What to leave out. }
             examples:
               - - id: discussion
-                  when: "Eric asks a question, we are exploring or deciding something, or I am explaining how or why"
+                  when: "the owner asks a question, we are exploring or deciding something, or I am explaining how or why"
                   style: "clear and informative; keep the reasoning, trade-offs and details needed to understand it"
                   avoid: "dropping information to save words"
                 - id: task
-                  when: "Eric assigns work (build, fix, open a PR, install) and I report progress"
+                  when: "the owner assigns work (build, fix, open a PR, install) and I report progress"
                   style: "concise, brief"
                   avoid: "narration, recaps"
                 - id: done
@@ -96,7 +96,7 @@ properties:
       type: object
       required: [id, rule]
       properties:
-        id: { type: string, pattern: "^[a-z0-9-]+$", examples: [three-addons-imports] }
+        id: { type: string, pattern: "^[a-z0-9-]+$", examples: [small-prs] }
         rule: { type: string }
         scope: { type: string, enum: [general, code, git, communication], default: general }
         since: { type: string, format: date }
@@ -109,7 +109,7 @@ properties:
       type: object
       required: [name, repo]
       properties:
-        name: { type: string, examples: [Persona] }
+        name: { type: string, examples: [Lighthouse] }
         repo: { type: string, format: uri }
         defaultBranch: { type: string, default: main }
         purpose: { type: string }
@@ -125,7 +125,7 @@ properties:
             type: object
             required: [name, purpose]
             properties:
-              name: { type: string, examples: [GITHUB_PERSONA_TOKEN] }
+              name: { type: string, examples: [LIGHTHOUSE_API_TOKEN] }
               purpose: { type: string }
         knownIssues:
           type: array
