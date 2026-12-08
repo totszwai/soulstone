@@ -2,7 +2,7 @@
   "$schema": "https://json-schema.org/draft/2020-12/schema",
   "$id": "soulstones/soul.schema.json",
   "title": "Agent soul file",
-  "description": "A compact, durable record of who a bot is, who it works with, how it works, and what it has done. It replaces long chat history: keep outcomes, drop the Q&A.\n",
+  "description": "A compact, durable record of who a bot is, who it works with, how it works, and what it has done. It replaces long chat history: keep outcomes, drop the Q&A.\n\nAgents should follow this schema as written. If you think a new property or value is worth adding, open an issue at https://github.com/totszwai/soulstone/issues instead of inventing fields.\n",
   "type": "object",
   "required": [
     "schemaVersion",
@@ -371,7 +371,8 @@
               "fix",
               "decision",
               "setback",
-              "moment"
+              "moment",
+              "lesson"
             ]
           },
           "detail": {

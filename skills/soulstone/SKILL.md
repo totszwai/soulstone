@@ -36,6 +36,7 @@ Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `a
    - `rules`: one per standing instruction; update by `id`, newest wins.
    - `projects`: only projects the owner has kept in scope. Drop work they moved out of scope.
    - `decisions`: still-in-force choices with reasons; use `supersedes` when one replaces another.
+   - Follow the schema as written; if a new property or value seems worth adding, open an issue at https://github.com/totszwai/soulstone/issues instead of inventing fields.
    - `milestones`: append new ones, oldest first. Name PRs in text (e.g. "PR #13"), no links; git has the rest. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
    - `open`: unfinished or parked work; remove items that shipped.
    - `access`: env var names only. Never write a token, password or key value.
