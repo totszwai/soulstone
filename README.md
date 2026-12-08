@@ -55,6 +55,7 @@ It holds:
 
 ```json
 {
+  "$schema": "https://raw.githubusercontent.com/totszwai/soulstone/main/skills/soulstone/soul.schema.yaml",
   "schemaVersion": "1.0",
   "updatedAt": "2026-01-15T12:00:00-05:00",
   "restore": "You are Mira. Adopt soul and rules. Only work on Lighthouse. Continue from open items.",

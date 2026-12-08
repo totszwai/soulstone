@@ -13,6 +13,12 @@ type: object
 required: [schemaVersion, updatedAt, restore, soul, rules, projects, milestones]
 additionalProperties: false
 properties:
+  $schema:
+    type: string
+    format: uri
+    description: >
+      Optional URL of this schema, like XML's schemaLocation, e.g.
+      https://raw.githubusercontent.com/totszwai/soulstone/main/skills/soulstone/soul.schema.yaml
   schemaVersion: { type: string, const: "1.0" }
   updatedAt: { type: string, format: date-time, description: ISO 8601 with offset. }
 
