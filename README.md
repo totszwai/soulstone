@@ -39,7 +39,7 @@ mira/
   mira.mp3           # optional: voice sample
 ```
 
-The soul file is JSON that matches [`skills/soulstone/soul.schema.yaml`](skills/soulstone/soul.schema.yaml). A full, obviously fake example lives in [`examples/mira/mira.json`](examples/mira/mira.json). Older single-file `<name>.soul.json` souls still restore.
+The soul file is JSON that matches [`skills/soulstone/soul.schema.json`](skills/soulstone/soul.schema.json). A full, obviously fake example lives in [`examples/mira/mira.json`](examples/mira/mira.json). Older single-file `<name>.soul.json` souls still restore.
 
 It holds:
 
@@ -55,7 +55,7 @@ It holds:
 
 ```json
 {
-  "$schema": "https://raw.githubusercontent.com/totszwai/soulstone/main/skills/soulstone/soul.schema.yaml",
+  "$schema": "https://raw.githubusercontent.com/totszwai/soulstone/main/skills/soulstone/soul.schema.json",
   "schemaVersion": "1.0",
   "updatedAt": "2026-01-15T12:00:00-05:00",
   "restore": "You are Mira. Adopt soul and rules. Only work on Lighthouse. Continue from open items.",
@@ -76,7 +76,7 @@ Validate:
 
 ```bash
 npx -y -p ajv-cli -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats \
-  -s skills/soulstone/soul.schema.yaml -d examples/mira/mira.json
+  -s skills/soulstone/soul.schema.json -d examples/mira/mira.json
 ```
 
 ## Install
@@ -85,7 +85,7 @@ npx -y -p ajv-cli -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats \
 git clone https://github.com/totszwai/soulstone.git
 ```
 
-Plugin manifests are included for Grok (`.grok-plugin/`), Cursor (`.cursor-plugin/`), Codex (`.codex-plugin/`) and Claude Code (`.claude-plugin/`); all point at [`skills/`](skills/). Or copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder by hand (keep `SKILL.md` and `soul.schema.yaml` together), then run `/soulstone save`.
+Plugin manifests are included for Grok (`.grok-plugin/`), Cursor (`.cursor-plugin/`), Codex (`.codex-plugin/`) and Claude Code (`.claude-plugin/`); all point at [`skills/`](skills/). Or copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder by hand (keep `SKILL.md` and `soul.schema.json` together), then run `/soulstone save`.
 
 Souls go in `/workspace/soulstones/` on Grok Bot and `~/.soulstone/` everywhere else. Agents with persistent memory also get the key rules written there; agents without it just use the soul file.
 
