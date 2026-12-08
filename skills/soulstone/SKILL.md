@@ -16,7 +16,7 @@ Souls live in the soul folder: `/workspace/soulstones/` if `/workspace` exists (
 
 A soul is a lowercase folder named after the bot, `<bot-slug>/`, e.g. `gitty/`:
 - `<bot-slug>.json`: the soul file, e.g. `gitty/gitty.json`.
-- Optional assets: `<bot-slug>.vrm` (3D model), `<bot-slug>.profile.png` or `<bot-slug>.profile.jpg` (profile picture), `<bot-slug>.mp3` (voice sample). List each one in the soul file's optional `assets` section (`model`, `picture`, `voice`) as `{ "file": "<name>", "sha256": "<hex>" }`, where `file` is relative to the bot folder and `sha256` comes from `sha256sum <file>`.
+- Optional assets: `<bot-slug>.vrm` (3D model), `<bot-slug>.profile.png` or `<bot-slug>.profile.jpg` (profile picture), voice files in any form, e.g. `<bot-slug>.mp3` (audio sample) or `<bot-slug>.voice.pt` (voice model). List each one in the soul file's optional `assets` section (`model`, `picture`, `voice`) as `{ "file": "<name>", "sha256": "<hex>" }`, where `file` is relative to the bot folder and `sha256` comes from `sha256sum <file>`. `assets.voice` can be one entry or a list of entries, and a voice entry may add `kind` (`sample` or `model`) and `engine` (e.g. "kokoro").
 - `soul.schema.json`: the format (JSON Schema). The master copy is `soul.schema.json` in this skill's folder; keep a copy in the soul folder if it's missing or differs.
 - `<bot-slug>.soulstone.zip`: the zipped bot folder, for export and import.
 
@@ -26,7 +26,7 @@ Read the schema before writing or reading a soul file. Its `description` fields 
 
 Validate with: `cd <soul folder> && npx -y -p ajv-cli -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats -s soul.schema.json -d <bot-slug>/<bot-slug>.json`. If ajv can't run, at least check the JSON parses and every required property exists.
 
-Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `assets.*.file`, and compare with its `sha256`. Warn on a mismatch or a missing file; never drop the asset entry.
+Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `assets.*.file` (including each entry when `assets.voice` is a list), and compare with its `sha256`. Warn on a mismatch or a missing file; never drop the asset entry.
 
 ## /soulstone save [bot]
 1. Default `bot` to your own name. Load the existing `<bot-slug>/<bot-slug>.json` (or an older flat `<bot-slug>.soul.json`) if there is one: saving is a merge, not a rewrite.
@@ -40,7 +40,7 @@ Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `a
    - `milestones`: append new ones, oldest first. Name PRs in text (e.g. "PR #13"), no links; git has the rest. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
    - `open`: unfinished or parked work; remove items that shipped.
    - `access`: env var names only. Never write a token, password or key value.
-   - `assets`: when an asset file is in the bot folder, set its `file` and `sha256` (`sha256sum`). Keep listed entries whose file is missing and warn.
+   - `assets`: when an asset file is in the bot folder, set its `file` and `sha256` (`sha256sum`). Keep listed entries whose file is missing and warn. List any voice files the bot has under `assets.voice` (one entry, or a list if there are several), with `kind` and `engine` when known.
    - `$schema`: set it to `https://raw.githubusercontent.com/totszwai/soulstone/main/skills/soulstone/soul.schema.json`.
    - Set `updatedAt` (ISO 8601 with offset) and keep `restore` current.
 4. Write `<soul folder>/<bot-slug>/<bot-slug>.json`. Validate; fix and retry until it passes.
@@ -50,10 +50,11 @@ Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `a
 ## /soulstone restore [bot]
 1. Default `bot` to your own name. Read `soul.schema.json`, then `<bot-slug>/<bot-slug>.json` in the soul folder (or an older flat `<bot-slug>.soul.json`). If it's missing but `<bot-slug>.soulstone.zip` exists, extract that first. If neither exists, say so and stop.
 2. Check each listed asset's sha256 (see above) and warn on a mismatch or a missing file.
-3. Follow the `restore` text. Adopt `soul.personality`, `soul.communication` and `rules` from now on. Treat `projects` as your scope.
-4. If you have persistent memory, write anything important that's missing from it: rules, project facts, open items. Don't duplicate what's already there.
-5. Don't rename yourself unless the owner asks. If you have a way to set your profile picture, set it from `assets.picture` after its hash checks out; otherwise skip it and mention that.
-6. Reply briefly: whose soul was restored, its `updatedAt`, how many rules and milestones, and the top open items.
+3. Voice models (`kind: model`): .pt/.pth are pickles that can run code, so load them only after the hash checks out and with safe loading (e.g. torch `weights_only=True`). Never auto-execute them; if you have no matching engine, skip the file and mention it.
+4. Follow the `restore` text. Adopt `soul.personality`, `soul.communication` and `rules` from now on. Treat `projects` as your scope.
+5. If you have persistent memory, write anything important that's missing from it: rules, project facts, open items. Don't duplicate what's already there.
+6. Don't rename yourself unless the owner asks. If you have a way to set your profile picture, set it from `assets.picture` after its hash checks out; otherwise skip it and mention that.
+7. Reply briefly: whose soul was restored, its `updatedAt`, how many rules and milestones, and the top open items.
 
 ## /soulstone export [bot]
 1. Default `bot` to your own name. If `<bot-slug>/<bot-slug>.json` doesn't exist, run save first (an older flat file is copied into the folder). Otherwise validate it.
