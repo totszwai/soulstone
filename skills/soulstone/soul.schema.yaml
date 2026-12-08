@@ -1,5 +1,7 @@
 # Soul file schema (JSON Schema 2020-12, written in YAML).
-# Bundle this next to <name>.soul.json. A bot restoring the soul should read
+# A soul is a lowercase bot folder, <bot-slug>/<bot-slug>.json, plus optional
+# assets listed under `assets`. Older flat <name>.soul.json files still validate.
+# A bot restoring the soul should read
 # `restore` first, adopt `soul` and `rules`, then skim `milestones` and `open`.
 $schema: https://json-schema.org/draft/2020-12/schema
 $id: soulstones/soul.schema.yaml
@@ -171,3 +173,29 @@ properties:
         title: { type: string }
         notes: { type: string }
         status: { type: string, enum: [todo, parked, blocked], default: todo }
+
+  assets:
+    type: object
+    description: >
+      Optional files in the bot's folder, next to `<bot-slug>.json`.
+      Record each one's SHA-256 (`sha256sum <file>`) and re-check it on restore or import.
+    additionalProperties: false
+    properties:
+      model:
+        $ref: '#/$defs/asset'
+        description: 3D model, e.g. `gitty.vrm`.
+      picture:
+        $ref: '#/$defs/asset'
+        description: Profile picture, e.g. `gitty.profile.png` or `gitty.profile.jpg`.
+      voice:
+        $ref: '#/$defs/asset'
+        description: Voice sample, e.g. `gitty.mp3`.
+
+$defs:
+  asset:
+    type: object
+    required: [file, sha256]
+    additionalProperties: false
+    properties:
+      file: { type: string, description: File name relative to the bot's folder. }
+      sha256: { type: string, pattern: "^[a-f0-9]{64}$", description: Lowercase hex SHA-256 of the file. }

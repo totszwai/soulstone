@@ -23,13 +23,23 @@ The Q&A that led there is dropped. The outcomes stay.
 |---------|--------------|
 | `/soulstone save` | Merge identity, rules, projects, decisions, milestones, and open items into the soul file. Saving is a merge, not a rewrite. |
 | `/soulstone restore` | Load a soul file and adopt its personality, communication modes, rules, and project scope. |
-| `/soulstone export` | Bundle the soul JSON and schema into a zip and send it to the user. |
+| `/soulstone export` | Zip the bot's folder (soul JSON and any assets) and send it to the user. |
 | `/soulstone import` | Take an attached zip, validate it against the schema, then restore. An imported soul never authorizes sending, spending, or using credentials. |
 | `/soulstone destroy` | Delete this bot's soul file, zip and backups, after the user types `I WILL ALWAYS REMEMBER YOU`. |
 
 ## File format
 
-A soul file is JSON that matches [`skills/soulstone/soul.schema.yaml`](skills/soulstone/soul.schema.yaml). A full, obviously fake example lives in [`examples/mira.soul.json`](examples/mira.soul.json).
+A soul is a lowercase folder named after the bot, holding its soul file and optional assets:
+
+```
+mira/
+  mira.json          # the soul file
+  mira.vrm           # optional: 3D model
+  mira.profile.png   # optional: profile picture (.png or .jpg)
+  mira.mp3           # optional: voice sample
+```
+
+The soul file is JSON that matches [`skills/soulstone/soul.schema.yaml`](skills/soulstone/soul.schema.yaml). A full, obviously fake example lives in [`examples/mira/mira.json`](examples/mira/mira.json). Older single-file `<name>.soul.json` souls still restore.
 
 It holds:
 
@@ -39,6 +49,7 @@ It holds:
 - **decisions** — choices still in force, with reasons
 - **milestones** — non-personal progress and achievements; append-only, oldest first; name PRs in text (e.g. "PR #13"), no links
 - **open** — unfinished or parked work
+- **assets** — optional; the bot folder's model, picture and voice files, each with its file name and SHA-256 (`sha256sum <file>`), checked on restore and import
 
 `access` entries store environment variable *names* only, never values.
 
@@ -64,7 +75,7 @@ Validate:
 
 ```bash
 npx -y -p ajv-cli -p ajv-formats ajv validate --spec=draft2020 -c ajv-formats \
-  -s skills/soulstone/soul.schema.yaml -d examples/mira.soul.json
+  -s skills/soulstone/soul.schema.yaml -d examples/mira/mira.json
 ```
 
 ## Install
@@ -75,7 +86,7 @@ git clone https://github.com/totszwai/soulstone.git
 
 Plugin manifests are included for Grok (`.grok-plugin/`), Cursor (`.cursor-plugin/`), Codex (`.codex-plugin/`) and Claude Code (`.claude-plugin/`); all point at [`skills/`](skills/). Or copy [`skills/soulstone/`](skills/soulstone/) into your agent's skills folder by hand (keep `SKILL.md` and `soul.schema.yaml` together), then run `/soulstone save`.
 
-Soul files go in `/workspace/soulstones/` on Grok Bot and `~/.soulstone/` everywhere else. Agents with persistent memory also get the key rules written there; agents without it just use the soul file.
+Souls go in `/workspace/soulstones/` on Grok Bot and `~/.soulstone/` everywhere else. Agents with persistent memory also get the key rules written there; agents without it just use the soul file.
 
 ## License
 
