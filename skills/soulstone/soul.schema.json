@@ -422,8 +422,18 @@
           "description": "Profile picture, e.g. `gitty.profile.png` or `gitty.profile.jpg`."
         },
         "voice": {
-          "$ref": "#/$defs/asset",
-          "description": "Voice sample, e.g. `gitty.mp3`."
+          "description": "The bot's voice, in whatever form it has: one entry, or a list of entries (e.g. an audio sample plus a voice model like `gitty.voice.pt`). Any file extension.",
+          "oneOf": [
+            {
+              "$ref": "#/$defs/voice"
+            },
+            {
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/voice"
+              }
+            }
+          ]
         }
       }
     }
@@ -445,6 +455,37 @@
           "type": "string",
           "pattern": "^[a-f0-9]{64}$",
           "description": "Lowercase hex SHA-256 of the file."
+        }
+      }
+    },
+    "voice": {
+      "type": "object",
+      "required": [
+        "file",
+        "sha256"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "file": {
+          "type": "string",
+          "description": "File name relative to the bot's folder."
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[a-f0-9]{64}$",
+          "description": "Lowercase hex SHA-256 of the file."
+        },
+        "kind": {
+          "type": "string",
+          "enum": [
+            "sample",
+            "model"
+          ],
+          "description": "`sample`: an audio clip (e.g. mp3, wav, ogg). `model`: a voice model or voicepack (e.g. .pt, .pth, .onnx, .safetensors, .bin)."
+        },
+        "engine": {
+          "type": "string",
+          "description": "Free text naming the voice engine, e.g. \"kokoro\", \"rvc\", \"elevenlabs\"."
         }
       }
     }

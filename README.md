@@ -36,7 +36,7 @@ mira/
   mira.json          # the soul file
   mira.vrm           # optional: 3D model
   mira.profile.png   # optional: profile picture (.png or .jpg)
-  mira.mp3           # optional: voice sample
+  mira.mp3           # optional: voice (audio sample; or a voice model, e.g. mira.voice.pt)
 ```
 
 The soul file is JSON that matches [`skills/soulstone/soul.schema.json`](skills/soulstone/soul.schema.json). A full, obviously fake example lives in [`examples/mira/mira.json`](examples/mira/mira.json). Older single-file `<name>.soul.json` souls still restore.
