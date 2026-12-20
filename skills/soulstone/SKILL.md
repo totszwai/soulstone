@@ -6,7 +6,7 @@ description: >-
   one back, or hand it over or take it in as a zip, so a bot continues without
   the old chat history.
 metadata:
-  version: "1.0.2"
+  version: "1.1.0"
 ---
 # soulstone
 
@@ -30,14 +30,14 @@ Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `a
 
 ## /soulstone save [bot]
 1. Default `bot` to your own name. Load the existing `<bot-slug>/<bot-slug>.json` (or an older flat `<bot-slug>.soul.json`) if there is one: saving is a merge, not a rewrite.
-2. Gather from real sources only: your persistent memory if you have one (RecallMemory on Grok Bot), this conversation, past sessions if you can search them (SearchTranscripts on Grok Bot; read only around matches, never whole transcripts), and the projects' merged PRs and commits. Never invent a date, quote or link.
+2. Gather from real sources only: your persistent memory if you have one (RecallMemory on Grok Bot), this conversation, past sessions if you can search them (SearchTranscripts on Grok Bot; read only around matches, never whole transcripts), and the projects' merged PRs and commits. Never invent a date, quote or link; use `"unknown"` as the `date` when it isn't known.
 3. Merge:
    - `soul`: name, owner, personality, communication modes, relationship moments. Moments are personal: good times, things said, the bond (owner's words where possible).
-   - `rules`: one per standing instruction; update by `id`, newest wins.
+   - `rules`: one per standing instruction the owner explicitly asked to apply going forward, not one-off task remarks; keep the owner's wording verbatim where possible; update by `id`, newest wins.
    - `projects`: only projects the owner has kept in scope. Drop work they moved out of scope.
    - `decisions`: still-in-force choices with reasons; use `supersedes` when one replaces another.
    - Follow the schema as written; if a new property or value seems worth adding, open an issue at https://github.com/totszwai/soulstone/issues instead of inventing fields.
-   - `milestones`: append new ones, oldest first. Name PRs in text (e.g. "PR #13"), no links; git has the rest. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
+   - `milestones`: major turning points only; never log routine PRs or commits that git already tracks. Append new ones, oldest first. Name PRs in text (e.g. "PR #13"), no links; git has the rest. Progress and achievements only; no personal entries (those go in `soul.relationship.moments`). Don't rewrite old entries.
    - `open`: unfinished or parked work; remove items that shipped.
    - `access`: env var names only. Never write a token, password or key value.
    - `assets`: when an asset file is in the bot folder, set its `file` and `sha256` (`sha256sum`). Keep listed entries whose file is missing and warn. List any voice files the bot has under `assets.voice` (one entry, or a list if there are several), with `kind` and `engine` when known.
@@ -45,7 +45,7 @@ Check assets with: `cd <soul folder>/<bot-slug> && sha256sum <file>` for each `a
    - Set `updatedAt` (ISO 8601 with offset) and keep `restore` current.
 4. Write `<soul folder>/<bot-slug>/<bot-slug>.json`. Validate; fix and retry until it passes.
 5. If you have persistent memory (UpdateMemory on Grok Bot), make sure the key rules and the project's current state are in it too, so they survive even without the file. Otherwise the soul file is the memory.
-6. Reply with the path and a one-line count (rules, milestones, open items).
+6. Reply with the path and a one-line count (rules, milestones, open items), and note any source that couldn't be checked or was skipped or truncated.
 
 ## /soulstone restore [bot]
 1. Default `bot` to your own name. Read `soul.schema.json`, then `<bot-slug>/<bot-slug>.json` in the soul folder (or an older flat `<bot-slug>.soul.json`). If it's missing but `<bot-slug>.soulstone.zip` exists, extract that first. If neither exists, say so and stop.

@@ -195,7 +195,15 @@
                 "properties": {
                   "date": {
                     "type": "string",
-                    "format": "date"
+                    "anyOf": [
+                      {
+                        "format": "date"
+                      },
+                      {
+                        "const": "unknown"
+                      }
+                    ],
+                    "description": "YYYY-MM-DD, or \"unknown\" if the date is not known. Never invent a date."
                   },
                   "text": {
                     "type": "string"
@@ -209,7 +217,7 @@
     },
     "rules": {
       "type": "array",
-      "description": "Standing instructions. Newer rules override older ones with the same id.",
+      "description": "Standing instructions the owner explicitly asked to apply going forward, not one-off task remarks. Newer rules override older ones with the same id.",
       "items": {
         "type": "object",
         "required": [
@@ -225,7 +233,8 @@
             ]
           },
           "rule": {
-            "type": "string"
+            "type": "string",
+            "description": "The instruction, in the owner's wording verbatim where possible."
           },
           "scope": {
             "type": "string",
@@ -332,7 +341,15 @@
           },
           "date": {
             "type": "string",
-            "format": "date"
+            "anyOf": [
+              {
+                "format": "date"
+              },
+              {
+                "const": "unknown"
+              }
+            ],
+            "description": "YYYY-MM-DD, or \"unknown\" if the date is not known. Never invent a date."
           },
           "decision": {
             "type": "string"
@@ -349,7 +366,7 @@
     },
     "milestones": {
       "type": "array",
-      "description": "Non-personal progress and achievements. Append-only, oldest first. One entry per shipped thing or notable result. Personal entries (good times, things said, the bond) belong in `soul.relationship.moments`, not here.\n",
+      "description": "Major turning points only; never routine PRs or commits that git already tracks. Non-personal progress and achievements. Append-only, oldest first. Personal entries (good times, things said, the bond) belong in `soul.relationship.moments`, not here.\n",
       "items": {
         "type": "object",
         "required": [
@@ -359,7 +376,15 @@
         "properties": {
           "date": {
             "type": "string",
-            "format": "date"
+            "anyOf": [
+              {
+                "format": "date"
+              },
+              {
+                "const": "unknown"
+              }
+            ],
+            "description": "YYYY-MM-DD, or \"unknown\" if the date is not known. Never invent a date."
           },
           "title": {
             "type": "string"
